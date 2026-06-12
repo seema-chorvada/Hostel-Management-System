@@ -1,42 +1,72 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management</title>
-    <style>body { font-family: Arial, sans-serif; margin: 30px; }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; padding: 30px; }
+        .back-link { display: inline-block; text-decoration: none; color: #64748b; font-size: 14px; margin-bottom: 15px; }
+        h1 { color: #1e1b4b; margin-bottom: 25px; font-weight: 600; }
+        h2 { color: #1e1b4b; margin: 30px 0 15px 0; font-weight: 500; font-size: 20px; }
+        form { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+        input[type="text"], select { padding: 11px 16px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; font-size: 14px; color: #4b5563; background-color: #f9fafb; min-width: 180px; }
+        input:focus, select:focus { border-color: #6366f1; background-color: #fff; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .file-label { font-size: 14px; color: #4b5563; }
+        button { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border: none; padding: 12px 26px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; margin-left: auto; }
+        table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.03); }
+        th { background-color: #f8fafc; color: #475569; font-weight: 600; text-align: left; padding: 16px; border-bottom: 2px solid #e2e8f0; text-transform: uppercase; font-size: 12px; }
+        td { padding: 16px; border-bottom: 1px solid #e2e8f0; color: #334155; font-size: 14px; }
+        tr:hover { background-color: #f8fafc; }
+        table a { color: #4f46e5; text-decoration: none; font-weight: 500; }
+        table a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
-    <a href="/">Back to Dashboard</a>
-    <h2>Student Management</h2>
-    
-    <form method="POST" enctype="multipart/form-data">
-        <input type="text" name="name" placeholder="Student Name" required>
+
+    <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    <h1>Student Management</h1>
+
+    <form method="POST" action="/register_student" enctype="multipart/form-data">
+        <input type="text" name="student_name" placeholder="Student Name" required>
         <select name="room_no">
-            <option value="">Assign Room</option>
-            {% for room in rooms %}
-                <option value="{{ room[0] }}">{{ room[0] }}</option>
-            {% endfor %}
+            <option disabled selected>Assign Room</option>
+            <option>1</option>
+            <option>3</option>
         </select>
-        <label>Upload ID Proof (Aadhar/ID):</label>
-        <input type="file" name="document" required>
+        <span class="file-label">Upload ID Proof:</span>
+        <input type="file" name="id_proof" required>
         <button type="submit">Register Student</button>
     </form>
-    
-    <h3>Registered Students</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Room Assigned</th>
-            <th>Document</th>
-        </tr>
-        {% for student in students %}
-        <tr>
-            <td>{{ student[0] }}</td>
-            <td>{{ student[1] }}</td>
-            <td>{{ student[2] }}</td>
-            <td><a href="/static/uploads/{{ student[3] }}" target="_blank">View Doc</a></td>
-        </tr>
-        {% endfor %}
+
+    <h2>Registered Students</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Room Assigned</th>
+                <th>Document</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>seema chorvada</td>
+                <td>1</td>
+                <td><a href="#">View Doc</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>daval chorvada</td>
+                <td>3</td>
+                <td><a href="#">View Doc</a></td>
+            </tr>
+        </tbody>
     </table>
+
 </body>
 </html>

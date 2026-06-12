@@ -1,41 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Room Management</title>
-    <style>body { font-family: Arial, sans-serif; margin: 30px; }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; padding: 30px; }
+        .back-link { display: inline-block; text-decoration: none; color: #64748b; font-size: 14px; margin-bottom: 15px; }
+        h1 { color: #1e1b4b; margin-bottom: 25px; font-weight: 600; }
+        h2 { color: #1e1b4b; margin: 30px 0 15px 0; font-weight: 500; font-size: 20px; }
+        form { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+        input[type="text"], select { padding: 11px 16px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; font-size: 14px; color: #4b5563; background-color: #f9fafb; min-width: 180px; }
+        input:focus, select:focus { border-color: #6366f1; background-color: #fff; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        button { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border: none; padding: 12px 26px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2); }
+        button:hover { background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%); transform: translateY(-1px); }
+        table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.03); }
+        th { background-color: #f8fafc; color: #475569; font-weight: 600; text-align: left; padding: 16px; border-bottom: 2px solid #e2e8f0; text-transform: uppercase; font-size: 12px; }
+        td { padding: 16px; border-bottom: 1px solid #e2e8f0; color: #334155; font-size: 14px; }
+        tr:hover { background-color: #f8fafc; }
+    </style>
 </head>
 <body>
-    <a href="/">Back to Dashboard</a>
-    <h2>Room Management</h2>
-    
-    <form method="POST">
+
+    <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    <h1>Room Management</h1>
+
+    <form method="POST" action="/add_room">
         <input type="text" name="room_no" placeholder="Room Number" required>
-        <select name="room_type">
-            <option value="AC">AC</option>
-            <option value="Non-AC">Non-AC</option>
+        <select name="type">
+            <option>AC</option>
+            <option>Non-AC</option>
         </select>
         <select name="capacity">
-            <option value="2">2-Seater</option>
-            <option value="3">3-Seater</option>
-            <option value="4">4-Seater</option>
+            <option>2-Seater</option>
+            <option>3-Seater</option>
         </select>
         <button type="submit">Add Room</button>
     </form>
-    
-    <h3>All Rooms</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr>
-            <th>Room No</th>
-            <th>Type</th>
-            <th>Capacity</th>
-        </tr>
-        {% for room in rooms %}
-        <tr>
-            <td>{{ room[0] }}</td>
-            <td>{{ room[1] }}</td>
-            <td>{{ room[2] }} Seater</td>
-        </tr>
-        {% endfor %}
+
+    <h2>All Rooms</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Room No</th>
+                <th>Type</th>
+                <th>Capacity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>AC</td>
+                <td>2 Seater</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>AC</td>
+                <td>3 Seater</td>
+            </tr>
+            </tbody>
     </table>
+
 </body>
 </html>
