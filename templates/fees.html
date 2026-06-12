@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Management</title>
+    <style>body { font-family: Arial, sans-serif; margin: 30px; }</style>
+</head>
+<body>
+    <p><a href="/">← Back to Dashboard</a></p>
+    <h2>Fee Management</h2>
+    
+    <form method="POST">
+        <select name="student_id" required>
+            <option value="">Select Student</option>
+            {% for student in students %}
+                <option value="{{ student[0] }}">{{ student[1] }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="amount" placeholder="Rent Amount" required>
+        <input type="text" name="month" placeholder="Month (e.g. May)" required>
+        <select name="status">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+        <button type="submit">Record Fee</button>
+    </form>
+    
+    <h3>Fee Records</h3>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Amount</th>
+            <th>Month</th>
+            <th>Status</th>
+        </tr>
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee[0] }}</td>
+            <td>{{ fee[1] }}</td>
+            <td>₹{{ fee[2] }}</td>
+            <td>{{ fee[3] }}</td>
+            <td>{{ fee[4] }}</td>
+            
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Management</title>
+    <style>body { font-family: Arial, sans-serif; margin: 30px; }</style>
+</head>
+<body>
+    <a href="/">Back to Dashboard</a>
+    <h2>Room Management</h2>
+    
+    <form method="POST">
+        <input type="text" name="room_no" placeholder="Room Number" required>
+        <select name="room_type">
+            <option value="AC">AC</option>
+            <option value="Non-AC">Non-AC</option>
+        </select>
+        <select name="capacity">
+            <option value="2">2-Seater</option>
+            <option value="3">3-Seater</option>
+            <option value="4">4-Seater</option>
+        </select>
+        <button type="submit">Add Room</button>
+    </form>
+    
+    <h3>All Rooms</h3>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Room No</th>
+            <th>Type</th>
+            <th>Capacity</th>
+        </tr>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ room[0] }}</td>
+            <td>{{ room[1] }}</td>
+            <td>{{ room[2] }} Seater</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Admin - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; font-weight: bold; color: blue; }
+        .card-container { display: flex; gap: 20px; }
+        .card { padding: 20px; border: 1px solid #ccc; border-radius: 8px; width: 200px; text-align: center; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Dashboard</a> | <a href="/rooms">Rooms</a> | <a href="/students">Students</a> | <a href="/fees">Fees</a>
+    </div>
+    
+    <h2>Admin Dashboard</h2>
+    <hr>
+    
+    <div class="card-container">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+        <div class="card">
+            <h3>Vacant Rooms</h3>
+            <h2>{{ vacant_rooms }}</h2>
+        </div>
+        <div class="card">
+            <h3>Pending Fees</h3>
+            <h2>{{ pending_payments }}</h2>
+        </div>
+    </div>
+</body>
+</html>
